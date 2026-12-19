@@ -49,7 +49,14 @@ raptorqr = "raptorqr.cli:main"
 packages = ["src/raptorqr"]
 
 [tool.hatch.build.targets.sdist]
-include = ["src/raptorqr", "tests", "scripts", "README.md", "LICENSE", "SPEC.md"]
+include = [
+  "src/raptorqr",
+  "tests/*.py",
+  "scripts/*.mjs",
+  "README.md",
+  "LICENSE",
+  "SPEC.md",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -98,7 +98,9 @@ def build_parser() -> argparse.ArgumentParser:
             "in the terminal (or export a GIF)."
         ),
         epilog=(
-            "Controls during playback: q quit, space pause/resume, +/- adjust FPS, Ctrl-C quit."
+            "Controls during playback: q quit, space pause/resume, +/- adjust FPS, "
+            "Ctrl-C quit. Use 'raptorqr decode INPUT' to reconstruct a transfer "
+            "from a GIF or a directory of QR images."
         ),
     )
     parser.add_argument(
@@ -366,10 +368,73 @@ def _run(args: argparse.Namespace) -> int:
         raise CliError(str(exc)) from exc
 
 
+def build_decode_parser() -> argparse.ArgumentParser:
+    """Create the ``raptorqr decode`` argument parser."""
+    parser = argparse.ArgumentParser(
+        prog="raptorqr decode",
+        description=(
+            "Reconstruct a transfer from an animated GIF, a single QR image, "
+            "or a directory of QR frame images."
+        ),
+    )
+    parser.add_argument("input", metavar="INPUT", help="GIF, image or directory of frames")
+    parser.add_argument(
+        "-o",
+        "--output",
+        default=None,
+        help="write the decoded file here (default: transmitted filename or recovered.bin)",
+    )
+    parser.add_argument(
+        "--stdout",
+        action="store_true",
+        help="write the decoded bytes to stdout instead of a file",
+    )
+    return parser
+
+
+def _safe_output_name(filename: str | None) -> str:
+    if not filename:
+        return "recovered.bin"
+    name = Path(filename.replace("\\", "/")).name
+    return name or "recovered.bin"
+
+
+def _decode_main(argv: Sequence[str]) -> int:
+    parser = build_decode_parser()
+    args = parser.parse_args(argv)
+    try:
+        from .decode import DecodeError, decode_source
+    except ImportError as exc:
+        print(f"raptorqr: {exc}", file=sys.stderr)
+        return 1
+
+    try:
+        decoded = decode_source(args.input)
+    except DecodeError as exc:
+        print(f"raptorqr: {exc}", file=sys.stderr)
+        return 1
+
+    if args.stdout or (args.output is None and decoded.is_text):
+        if decoded.text is not None:
+            sys.stdout.write(decoded.text)
+        else:
+            sys.stdout.buffer.write(decoded.data)
+        return 0
+
+    output = Path(args.output) if args.output else Path(_safe_output_name(decoded.filename))
+    output.write_bytes(decoded.data)
+    print(f"wrote {output}", file=sys.stderr)
+    return 0
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     """CLI entry point."""
+    arguments = list(sys.argv[1:] if argv is None else argv)
+    if arguments and arguments[0] == "decode":
+        return _decode_main(arguments[1:])
+
     parser = build_parser()
-    args = parser.parse_args(argv)
+    args = parser.parse_args(arguments)
     try:
         return _run(args)
     except CliError as exc:

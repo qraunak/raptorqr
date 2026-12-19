@@ -126,6 +126,37 @@ def test_packet_order_helpers() -> None:
     assert [_packet_index(orders, index) for index in range(7)] == [0, 2, 4, 1, 3, 0, 2]
 
 
+def test_decode_cli_gif_to_file(tmp_path: Path) -> None:
+    pytest.importorskip("zxingcpp")
+    pytest.importorskip("PIL.Image")
+    source = tmp_path / "payload.bin"
+    source.write_bytes(bytes(range(256)) * 4)
+    gif = tmp_path / "stream.gif"
+    assert run_cli([str(source), "--gif", str(gif)]).returncode == 0
+
+    output = tmp_path / "decoded.bin"
+    proc = run_cli(["decode", str(gif), "-o", str(output)])
+    assert proc.returncode == 0, proc.stderr
+    assert output.read_bytes() == source.read_bytes()
+
+
+def test_decode_cli_text_to_stdout(tmp_path: Path) -> None:
+    pytest.importorskip("zxingcpp")
+    pytest.importorskip("PIL.Image")
+    gif = tmp_path / "text.gif"
+    assert run_cli(["--gif", str(gif)], b"hello decode cli").returncode == 0
+
+    proc = run_cli(["decode", str(gif)])
+    assert proc.returncode == 0, proc.stderr
+    assert proc.stdout == b"hello decode cli"
+
+
+def test_decode_cli_bad_input(tmp_path: Path) -> None:
+    proc = run_cli(["decode", str(tmp_path / "missing.gif")])
+    assert proc.returncode == 1
+    assert b"not found" in proc.stderr
+
+
 @pytest.mark.skipif(os.name != "posix", reason="pty playback test is POSIX-only")
 def test_pty_playback_and_controls(tmp_path: Path) -> None:
     import pty
