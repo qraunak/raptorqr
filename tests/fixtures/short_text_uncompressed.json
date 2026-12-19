@@ -1,0 +1,29 @@
+{
+  "name": "short_text_uncompressed",
+  "description": "Short UTF-8 text, text mode, compression disabled",
+  "mtu": 201,
+  "repair_percent": 10,
+  "input": {
+    "data_base64": "UmFwdG9yUVIgaW50ZXJvcCBmaXh0dXJlOiB0aGUgcXVpY2sgYnJvd24gZm94IGp1bXBzIG92ZXIgdGhlIGxhenkgZG9nLiDinJMK",
+    "is_text": true,
+    "compress": false,
+    "filename": null,
+    "mime_type": null
+  },
+  "expected": {
+    "data_length": 75,
+    "is_compressed": false,
+    "symbol_size": 201,
+    "total_generations": 2,
+    "source_packet_indices": [
+      0
+    ],
+    "repair_packet_indices": [
+      1
+    ]
+  },
+  "frames": [
+    "UQAgAD9LAAAAAAAAUmFwdG9yUVIgaW50ZXJvcCBmaXh0dXJlOiB0aGUgcXVpY2sgYnJvd24gZm94IGp1bXBzIG92ZXIgdGhlIGxhenkgZG9nLiDinJMKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlQxKQ",
+    "UQAgAH9LAAAAAAABUmFwdG9yUVIgaW50ZXJvcCBmaXh0dXJlOiB0aGUgcXVpY2sgYnJvd24gZm94IGp1bXBzIG92ZXIgdGhlIGxhenkgZG9nLiDinJMKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD8Q2ZP"
+  ]
+}

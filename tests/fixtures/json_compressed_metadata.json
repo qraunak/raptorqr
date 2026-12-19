@@ -1,0 +1,31 @@
+{
+  "name": "json_compressed_metadata",
+  "description": "Compressible JSON file with filename/MIME metadata",
+  "mtu": 201,
+  "repair_percent": 10,
+  "input": {
+    "data_base64": "eyJwcm9qZWN0IjoicmFwdG9ycXIiLCJwdXJwb3NlIjoid2lyZS1jb21wYXRpYmlsaXR5IGZpeHR1cmUiLCJ0YWdzIjpbInFyIiwicmFwdG9ycSIsImZvdW50YWluLWNvZGUiLCJpbnRlcm9wIl0sIm5lc3RlZCI6eyJyZXBlYXQiOiJjb21wcmVzc2libGUgcGF5bG9hZCBjb21wcmVzc2libGUgcGF5bG9hZCBjb21wcmVzc2libGUgcGF5bG9hZCBjb21wcmVzc2libGUgcGF5bG9hZCBjb21wcmVzc2libGUgcGF5bG9hZCBjb21wcmVzc2libGUgcGF5bG9hZCBjb21wcmVzc2libGUgcGF5bG9hZCBjb21wcmVzc2libGUgcGF5bG9hZCBjb21wcmVzc2libGUgcGF5bG9hZCBjb21wcmVzc2libGUgcGF5bG9hZCBjb21wcmVzc2libGUgcGF5bG9hZCBjb21wcmVzc2libGUgcGF5bG9hZCBjb21wcmVzc2libGUgcGF5bG9hZCBjb21wcmVzc2libGUgcGF5bG9hZCBjb21wcmVzc2libGUgcGF5bG9hZCBjb21wcmVzc2libGUgcGF5bG9hZCBjb21wcmVzc2libGUgcGF5bG9hZCBjb21wcmVzc2libGUgcGF5bG9hZCBjb21wcmVzc2libGUgcGF5bG9hZCBjb21wcmVzc2libGUgcGF5bG9hZCAiLCJudW1iZXJzIjpbMCwzLDYsOSwxMiwxNSwxOCwyMSwyNCwyNywzMCwzMywzNiwzOSw0Miw0NSw0OCw1MSw1NCw1Nyw2MCw2Myw2Niw2OSw3Miw3NSw3OCw4MSw4NCw4Nyw5MCw5Myw5Niw5OSwxMDIsMTA1LDEwOCwxMTEsMTE0LDExN119fQ==",
+    "is_text": false,
+    "compress": true,
+    "filename": "notes.json",
+    "mime_type": "application/json"
+  },
+  "expected": {
+    "data_length": 239,
+    "is_compressed": true,
+    "symbol_size": 201,
+    "total_generations": 3,
+    "source_packet_indices": [
+      0,
+      1
+    ],
+    "repair_packet_indices": [
+      2
+    ]
+  },
+  "frames": [
+    "UQAwAJ/vAAAAAAAA7ZExbsMwDEX3Tj1CoPm3tWzZknyVIoNsM4UCR1IlGW0Q5O6lix6iQwYCxCff48CnECuV13OJ4dmltPrZVR/D2x7cRMrxTHMVo8gu1Zg/s4BIW06xEIdfPtPLHC+Jmcmvvl4PJ/9dt0y8Vt1HEeO7+GX+cO5OcQvV+cDcsq/5UCnHJI4QgUqlRYw3kSmR28/u8kyl+GmlQ3LXNbrl8Aj/VchPDNtlory/u0GHARayhewhDVqJVqHV6HjUoRvQWagWqocy6CUqJBo/",
+    "UQAwAJ/vAAAAAAABeoVeY2gwMDlgsNAtdA9tYCSMgtGwDWwHy2I2N6xu2N0YSCm5FJc+3u8/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACyB2c3",
+    "UQAwAN/vAAAAAAACTTOblGZXa64512rEAx1Oe2b3v8wMFZ3j7ZgNr83oJQ2t8NOw5rnGF9KBxCff48CnECuV13OJ4dmltPrZVR/D2x7cRMrxTHMVo8gu1Zg/s4BIW06xEIdfPtPLHC+Jmcmvvl4PJ/9dt0y8Vt1HEeO7+GX+cO5OcQvV+cDcsq/5UCnHJI4QgUqlRYw3kSmR28/u8kyl+GmlQ3LXNbrl8Aj/VchPDNtlory/u0GHARayhewhDVqJVqHV6HjUoRvQWagWqocy6CX8I2K+"
+  ]
+}
